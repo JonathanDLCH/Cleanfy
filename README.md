@@ -22,7 +22,15 @@ npm run build
 npm run preview
 ```
 
-La salida estática se genera en `dist/`. El proyecto puede desplegarse en servicios compatibles con Astro o con alojamiento estático.
+La salida estática se genera en `dist/`. El sitio se publica automáticamente en GitHub Pages al enviar cambios a `master`.
+
+## GitHub Pages
+
+El proyecto utiliza la base `/Cleanfy/` y se publica en:
+
+`https://jonathandlch.github.io/Cleanfy/`
+
+El workflow `.github/workflows/deploy.yml` compila el sitio y despliega `dist/` con GitHub Pages. Para repetir el despliegue, envía cambios a `master` o ejecútalo manualmente desde la pestaña Actions.
 
 ## Páginas
 

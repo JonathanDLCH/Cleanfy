@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://www.cleanfy.mx",
+  site: "https://jonathandlch.github.io",
+  base: "/Cleanfy",
 });

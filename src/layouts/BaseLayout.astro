@@ -12,12 +12,15 @@ const {
 } = Astro.props;
 
 const navigation = [
-  { label: "Nosotros", href: "/nosotros/" },
-  { label: "Servicios", href: "/servicios/" },
-  { label: "Pólizas", href: "/polizas/" },
-  { label: "Beneficios", href: "/beneficios/" },
+  { label: "Nosotros", href: "nosotros/" },
+  { label: "Servicios", href: "servicios/" },
+  { label: "Pólizas", href: "polizas/" },
+  { label: "Beneficios", href: "beneficios/" },
 ];
-const currentPath = Astro.url.pathname;
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const currentPath = Astro.url.pathname.replace(basePath.slice(0, -1), "") || "/";
 ---
 
 <!doctype html>
@@ -27,7 +30,8 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f8f2" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/CleanFy_ICON.png" />
+    <base href={basePath} />
+    <link rel="icon" type="image/png" href="CleanFy_ICON.png" />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <title>{title}</title>
   </head>
@@ -41,8 +45,8 @@ const currentPath = Astro.url.pathname;
         </div>
       </div-->
       <div class="container nav-wrap">
-        <a class="brand" href="/" aria-label="CleanFy, inicio">
-          <img src="/CleanFy_logo.png" alt="CleanFy" width="276" height="140" />
+        <a class="brand" href="./" aria-label="CleanFy, inicio">
+          <img src="CleanFy_logo.png" alt="CleanFy" width="276" height="140" />
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
           <span class="sr-only">Abrir menú</span>
@@ -52,13 +56,13 @@ const currentPath = Astro.url.pathname;
           {navigation.map((item) => (
             <a
               href={item.href}
-              class:list={["nav-link", { active: currentPath.startsWith(item.href) }]}
-              aria-current={currentPath.startsWith(item.href) ? "page" : undefined}
+              class:list={["nav-link", { active: currentPath.startsWith(`/${item.href}`) }]}
+              aria-current={currentPath.startsWith(`/${item.href}`) ? "page" : undefined}
             >
               {item.label}
             </a>
           ))}
-          <a class="button button-small button-dark nav-cta" href="/contacto/">Cotiza tu servicio <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-dark nav-cta" href="contacto/">Cotiza tu servicio <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
@@ -68,31 +72,31 @@ const currentPath = Astro.url.pathname;
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand">
-          <a href="/" aria-label="CleanFy, inicio"><img src="/CleanFy_logo.png" alt="CleanFy" width="210" height="106" loading="lazy" /></a>
+          <a href="./" aria-label="CleanFy, inicio"><img src="CleanFy_logo.png" alt="CleanFy" width="210" height="106" loading="lazy" /></a>
           <p>Un espacio limpio cambia cómo se siente todo lo demás. Nosotros nos encargamos.</p>
           <a class="footer-email" href="mailto:ventas@cleanfy.mx">ventas@cleanfy.mx <span aria-hidden="true">↗</span></a>
         </div>
         <div class="footer-links">
           <div>
             <h2>Explora</h2>
-            <a href="/nosotros/">Quiénes somos</a>
-            <a href="/servicios/">Servicios</a>
-            <a href="/polizas/">Pólizas</a>
-            <a href="/beneficios/">Por qué CleanFy</a>
+            <a href="nosotros/">Quiénes somos</a>
+            <a href="servicios/">Servicios</a>
+            <a href="polizas/">Pólizas</a>
+            <a href="beneficios/">Por qué CleanFy</a>
           </div>
           <div>
             <h2>Conversemos</h2>
-            <a href="/contacto/">Contacto</a>
+            <a href="contacto/">Contacto</a>
             <a href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una cita ↗</a>
             <a href="https://www.facebook.com/CleanFymx" target="_blank" rel="noreferrer">Facebook ↗</a>
             <a href="https://www.linkedin.com/company/cleanfy-m%C3%A9xico" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </div>
           <div>
             <h2>Información</h2>
-            <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
-            <a href="/aviso-de-cookies/">Aviso de cookies</a>
-            <a href="/terminos/">Términos del servicio</a>
-            <a href="/aviso-legal/">Aviso legal</a>
+            <a href="aviso-de-privacidad/">Aviso de privacidad</a>
+            <a href="aviso-de-cookies/">Aviso de cookies</a>
+            <a href="terminos/">Términos del servicio</a>
+            <a href="aviso-legal/">Aviso legal</a>
           </div>
         </div>
       </div>
@@ -107,7 +111,7 @@ const currentPath = Astro.url.pathname;
         <p class="eyebrow">Tu privacidad importa</p>
         <p>Usamos almacenamiento técnico para recordar tu preferencia de cookies. No activamos cookies analíticas ni publicitarias.</p>
         <div class="cookie-links">
-          <a href="/aviso-de-cookies/">Conoce más</a>
+          <a href="aviso-de-cookies/">Conoce más</a>
           <button class="cookie-customize" type="button" aria-expanded="false" aria-controls="cookie-settings" data-cookie-customize>Personalizar</button>
         </div>
         <div class="cookie-settings" id="cookie-settings" hidden>

@@ -30,7 +30,7 @@ const comparison = [
 <BaseLayout title="Pólizas de limpieza continua | CleanFy" description="Compara las pólizas Básica, Estándar y Premium de CleanFy. Alcances y cotización personalizados.">
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="/">Inicio</a><span>/</span> Pólizas</div>
+      <div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Pólizas</div>
       <p class="eyebrow">Cuidado continuo</p>
       <h1>El cuidado ideal se ajusta a tu forma de trabajar.</h1>
       <p class="lead">Tres niveles de servicio para encontrar el equilibrio entre alcance, frecuencia y supervisión que necesita tu espacio.</p>
@@ -47,7 +47,7 @@ const comparison = [
             <p>{plan.subtitle}. {plan.description}</p>
             <div class="price">{plan.price}<small>{plan.unit}</small></div>
             <ul>{plan.points.map((point) => <li>{point}</li>)}</ul>
-            <a class:list={["button", index === 1 ? "button-dark" : "button-outline"]} href="/contacto/">Solicitar cotización ↗</a>
+            <a class:list={["button", index === 1 ? "button-dark" : "button-outline"]} href="contacto/">Solicitar cotización ↗</a>
           </article>
         ))}
       </div>
