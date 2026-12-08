@@ -1,79 +1,99 @@
-heroEyebrow: "Limpieza integral · México"
-heroTitle: "Un espacio limpio."
-heroEmphasis: "Otra forma"
-heroTail: "de sentirte."
-heroLead: "Planes de limpieza y mantenimiento hechos a la medida de tu hogar, empresa o instalación."
-heroNote: "Cuidamos cada detalle"
-heroNoteDetail: "CleanFy · desde 2021"
-trustIntro: "Un aliado para cuidar tus espacios, de principio a fin."
+heroEyebrow: Limpieza integral · Puebla
+heroTitle: Un espacio limpio.
+heroEmphasis: Otra forma
+heroTail: de sentirte.
+heroLead: >-
+  Planes de limpieza y mantenimiento hechos a la medida de tu hogar, empresa o
+  instalación.
+heroNote: Cuidamos cada detalle
+heroNoteDetail: CleanFy · desde 2021
+trustIntro: Un aliado para cuidar tus espacios, de principio a fin.
 trustPoints:
-  - "Planes a tu medida"
-  - "Personal capacitado"
-  - "Supervisión y seguimiento"
-  - "Operando desde 2021"
-introEyebrow: "Bienvenido a CleanFy"
-introTitle: "Tu espacio merece un cuidado pensado para él."
-introLead: "Creamos soluciones de limpieza y sanitización para que hogares, oficinas e instalaciones se sientan impecables, seguras y listas para disfrutar."
+  - Planes a tu medida
+  - Personal capacitado
+  - Supervisión y seguimiento
+  - Operando desde 2021
+introEyebrow: Bienvenido a CleanFy
+introTitle: Tu espacio merece un cuidado pensado para él.
+introLead: >-
+  Creamos soluciones de limpieza y sanitización para que hogares, oficinas e
+  instalaciones se sientan impecables, seguras y listas para disfrutar.
 introPoints:
-  - "Planes claros, personalizados y fáciles de supervisar."
-  - "Personal capacitado y acompañamiento constante."
-  - "Una metodología integral que mira cada detalle."
-introCardTitle: "Más que limpieza."
-introCardBody: "Un equipo que entiende lo que tu espacio necesita."
+  - Planes claros, personalizados y fáciles de supervisar.
+  - Personal capacitado y acompañamiento constante.
+  - Una metodología integral que mira cada detalle.
+introCardTitle: Más que limpieza.
+introCardBody: Un equipo que entiende lo que tu espacio necesita.
 stats:
-  - value: "2021"
-    label: "El año en que comenzamos a operar"
-  - value: "9"
-    label: "Elementos en nuestro plan integral"
-  - value: "1:1"
-    label: "Atención diseñada para cada espacio"
-servicesEyebrow: "Cómo podemos ayudarte"
-servicesTitle: "La solución correcta empieza por escucharte."
-servicesLead: "Desde una primera evaluación hasta un servicio recurrente: encontramos contigo el nivel de cuidado ideal."
+  - value: '2021'
+    label: El año en que comenzamos a operar
+  - value: '9'
+    label: Elementos en nuestro plan integral
+  - value: '1:1'
+    label: Atención diseñada para cada espacio
+servicesEyebrow: Cómo podemos ayudarte
+servicesTitle: La solución correcta empieza por escucharte.
+servicesLead: >-
+  Desde una primera evaluación hasta un servicio recurrente: encontramos contigo
+  el nivel de cuidado ideal.
 services:
-  - title: "Diagnóstico y evaluación"
-    body: "Conocemos tus instalaciones, revisamos las condiciones actuales y detectamos oportunidades de mejora."
-  - title: "Asesoría especializada"
-    body: "Diseñamos un plan integral de limpieza a partir de tus prioridades, espacios y operación."
-  - title: "Limpieza correctiva"
-    body: "Cuadrillas para limpiezas profundas, sanitización y trabajos puntuales o programados."
-methodEyebrow: "Nuestro método"
-methodTitle: "Una limpieza bien hecha se nota. Y se puede comprobar."
-methodLead: "Unimos experiencia, acompañamiento y herramientas de gestión para cuidar las condiciones de cada espacio."
+  - title: Diagnóstico y evaluación
+    body: >-
+      Conocemos tus instalaciones, revisamos las condiciones actuales y
+      detectamos oportunidades de mejora.
+  - title: Asesoría especializada
+    body: >-
+      Diseñamos un plan integral de limpieza a partir de tus prioridades,
+      espacios y operación.
+  - title: Limpieza correctiva
+    body: >-
+      Cuadrillas para limpiezas profundas, sanitización y trabajos puntuales o
+      programados.
+methodEyebrow: Nuestro método
+methodTitle: Una limpieza bien hecha se nota. Y se puede comprobar.
+methodLead: >-
+  Unimos experiencia, acompañamiento y herramientas de gestión para cuidar las
+  condiciones de cada espacio.
 methodSteps:
-  - title: "Escuchamos"
-    body: "Entendemos el uso, las prioridades y las condiciones de tus áreas."
-  - title: "Diseñamos"
-    body: "Definimos tareas, frecuencias y recursos con un plan integral."
-  - title: "Atendemos"
-    body: "Personal capacitado pone en marcha el plan con cuidado y criterio."
-  - title: "Mejoramos"
-    body: "Supervisamos, comunicamos avances y ajustamos cuando hace falta."
-policiesEyebrow: "Servicio continuo"
-policiesTitle: "El nivel de cuidado que tu operación necesita."
-policiesLead: "Tres opciones de póliza para comenzar una conversación. El alcance y la propuesta final se definen contigo."
+  - title: Escuchamos
+    body: Entendemos el uso, las prioridades y las condiciones de tus áreas.
+  - title: Diseñamos
+    body: Definimos tareas, frecuencias y recursos con un plan integral.
+  - title: Atendemos
+    body: Personal capacitado pone en marcha el plan con cuidado y criterio.
+  - title: Mejoramos
+    body: Supervisamos, comunicamos avances y ajustamos cuando hace falta.
+policiesEyebrow: Servicio continuo
+policiesTitle: El nivel de cuidado que tu operación necesita.
+policiesLead: >-
+  Tres opciones de póliza para comenzar una conversación. El alcance y la
+  propuesta final se definen contigo.
 plans:
-  - tag: "Esencial"
-    title: "Básica"
-    body: "Para mantener las áreas comunes en buenas condiciones, con atención funcional."
+  - tag: Esencial
+    title: Básica
+    body: >-
+      Para mantener las áreas comunes en buenas condiciones, con atención
+      funcional.
     points:
-      - "Limpieza de áreas generales"
-      - "Retiro de residuos"
-      - "Supervisión mensual"
-  - tag: "Equilibrada"
-    title: "Estándar"
-    body: "Un servicio más completo, con atención preventiva y seguimiento digital."
+      - Limpieza de áreas generales
+      - Retiro de residuos
+      - Supervisión mensual
+  - tag: Equilibrada
+    title: Estándar
+    body: Un servicio más completo, con atención preventiva y seguimiento digital.
     points:
-      - "Todo lo incluido en Básica"
-      - "Supervisión quincenal"
-      - "Registro de tareas y seguimiento"
-  - tag: "Avanzada"
-    title: "Premium"
-    body: "Mayor profundidad, tecnología y supervisión para espacios exigentes."
+      - Todo lo incluido en Básica
+      - Supervisión quincenal
+      - Registro de tareas y seguimiento
+  - tag: Avanzada
+    title: Premium
+    body: Mayor profundidad, tecnología y supervisión para espacios exigentes.
     points:
-      - "Limpieza profunda especializada"
-      - "Supervisión y auditorías semanales"
-      - "Reportes digitales detallados"
-pricingNote: "El costo depende del diagnóstico, la cantidad de elementos, los horarios y el alcance. Solicita una cotización personalizada."
-closingTitle: "Hablemos de cómo se sentiría un espacio mejor cuidado."
-closingButton: "Agenda una conversación"
+      - Limpieza profunda especializada
+      - Supervisión y auditorías semanales
+      - Reportes digitales detallados
+pricingNote: >-
+  El costo depende del diagnóstico, la cantidad de elementos, los horarios y el
+  alcance. Solicita una cotización personalizada.
+closingTitle: Hablemos de cómo se sentiría un espacio mejor cuidado.
+closingButton: Agenda una conversación
