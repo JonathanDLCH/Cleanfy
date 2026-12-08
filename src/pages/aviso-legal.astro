@@ -1,18 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { readSingleton, reader } from "../lib/keystatic-reader";
+
+export const prerender = true;
+
+const legal = await readSingleton(reader.singletons.legal.read(), "legal");
 ---
 
-<BaseLayout title="Aviso legal | CleanFy" description="Información corporativa y de contacto de CleanFy.">
-  <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Aviso legal</div><p class="eyebrow">Información corporativa</p><h1>Aviso legal.</h1><p class="lead">Identificación del sitio y canales de contacto de CleanFy.</p></div></section>
+<BaseLayout title={`${legal.title} | CleanFy`} description={legal.lead}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Aviso legal</div>
+      <p class="eyebrow">{legal.eyebrow}</p>
+      <h1>{legal.title}</h1>
+      <p class="lead">{legal.lead}</p>
+    </div>
+  </section>
   <section class="section"><div class="container prose">
-    <div class="legal-note"><strong>Datos por completar antes de publicar.</strong> La razón social, domicilio fiscal, RFC, teléfono y situación de registro de marca no se proporcionaron. Verifica los datos con el área legal antes de afirmar que la marca está registrada.</div>
-    <h2>Identificación</h2>
-    <ul><li><strong>Nombre comercial:</strong> CleanFy / CleanFy México.</li><li><strong>Razón social:</strong> [pendiente de confirmación].</li><li><strong>Domicilio fiscal:</strong> [pendiente de confirmación].</li><li><strong>RFC:</strong> [pendiente de confirmación].</li><li><strong>Marca:</strong> CleanFy. No se incluye la leyenda de marca registrada hasta confirmar su registro.</li><li><strong>Correo de contacto:</strong> <a href="mailto:ventas@cleanfy.mx">ventas@cleanfy.mx</a>.</li><li><strong>Domicilio de contacto proporcionado:</strong> Vicente Guerrero 6177, colonia Patrimonio, C.P. 72450.</li></ul>
-    <h2>Otros contactos</h2>
-    <ul><li>Capital humano: <a href="mailto:capital.humano@cleanfy.mx">capital.humano@cleanfy.mx</a></li><li>Contabilidad: <a href="mailto:contabilidad@cleanfy.mx">contabilidad@cleanfy.mx</a></li><li>Asuntos jurídicos: <a href="mailto:juridico@cleanfy.mx">juridico@cleanfy.mx</a></li><li>Operaciones: <a href="mailto:operaciones@cleanfy.com">operaciones@cleanfy.com</a></li></ul>
-    <h2>Uso del sitio</h2>
-    <p>El contenido del sitio se proporciona con fines informativos sobre los servicios. Los nombres, logotipos, textos y demás elementos identificativos no deben reproducirse sin autorización de sus titulares. La información comercial específica se confirma en la cotización o contrato correspondiente.</p>
-    <h2>Prácticas ambientales</h2>
-    <p>CleanFy busca seleccionar productos eficientes y adecuados para cada servicio, considerando la seguridad de las personas y el cuidado de las instalaciones. Las prácticas y productos concretos se describirán en la propuesta aplicable.</p>
+    {legal.notice && <div class="legal-note"><strong>{legal.notice}</strong></div>}
+    <p><strong>Última actualización:</strong> {legal.updatedAt}.</p>
+    {legal.sections.map((section) => <section>
+      <h2>{section.title}</h2>
+      {section.body && section.body.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+      {section.items.length > 0 && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+    </section>)}
   </div></section>
 </BaseLayout>

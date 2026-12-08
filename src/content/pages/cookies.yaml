@@ -1,0 +1,24 @@
+eyebrow: "Tecnologías de navegación"
+title: "Aviso de cookies."
+lead: "Explicamos qué tecnologías utilizamos y qué opciones tienes."
+updatedAt: "8 de diciembre de 2026"
+notice: "Este sitio no activa cookies de analítica ni publicidad. No integramos herramientas de seguimiento ni perfiles publicitarios."
+sections:
+  - title: "¿Qué usamos?"
+    body: "Usamos el almacenamiento local de tu navegador para recordar tu respuesta al aviso de cookies y no volver a mostrarlo en cada visita. Esta preferencia se guarda en tu dispositivo como cleanfy-cookie-choice y no se comparte con CleanFy."
+    items: []
+  - title: "Tipos de tecnologías"
+    body: ""
+    items:
+      - "Técnicas o necesarias: almacenamiento local para recordar tu preferencia. No puede desactivarse desde el banner sin que vuelva a aparecer el aviso."
+      - "Analíticas: no se utilizan actualmente."
+      - "Publicitarias: no se utilizan actualmente."
+  - title: "Imágenes externas"
+    body: "Algunas imágenes se cargan desde Unsplash. La petición de estas imágenes puede comunicar al proveedor datos técnicos de conexión, como la dirección IP del navegador. No utilizamos esa integración para seguimiento publicitario."
+    items: []
+  - title: "Cómo cambiar tu preferencia"
+    body: "Al visitar el sitio puedes aceptar, rechazar o personalizar tus preferencias. La opción de personalización permite guardar tu elección para las categorías opcionales; actualmente no se activan herramientas opcionales en ninguna categoría. También puedes borrar el almacenamiento local en la configuración de tu navegador. Si borras estos datos, el aviso aparecerá de nuevo."
+    items: []
+  - title: "Contacto"
+    body: "Para preguntas sobre privacidad y tecnologías de navegación, escribe a juridico@cleanfy.mx."
+    items: []

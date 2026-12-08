@@ -1,0 +1,24 @@
+eyebrow: "Información del servicio"
+title: "Términos y condiciones."
+lead: "Información general para entender cómo se define y coordina un servicio CleanFy."
+updatedAt: "8 de diciembre de 2026"
+notice: "Borrador informativo pendiente de validación legal y comercial. Los términos definitivos deben entregarse y aceptarse antes de contratar. Este resumen no reemplaza una cotización ni un contrato."
+sections:
+  - title: "Solicitud y cotización"
+    body: "Las solicitudes enviadas desde este sitio son informativas y no constituyen una oferta vinculante. Para preparar una propuesta, CleanFy podrá solicitar información sobre instalaciones, superficies, horarios, ubicación y alcance esperado."
+    items: []
+  - title: "Alcance del servicio"
+    body: "Las tareas, frecuencias, personal, equipos, insumos, horarios y áreas incluidas se especificarán en la cotización y, cuando corresponda, en el contrato de prestación de servicios aceptado por ambas partes. Ningún ejemplo o descripción general del sitio sustituye esos documentos."
+    items: []
+  - title: "Precio, impuestos y vigencia"
+    body: "El precio aplicable, impuestos, forma y calendario de pago, vigencia de la propuesta y posibles servicios adicionales se indicarán de forma expresa en la cotización o contrato. Los precios de referencia publicados pueden variar según el diagnóstico y las condiciones del sitio."
+    items: []
+  - title: "Acceso y colaboración"
+    body: "El cliente y CleanFy acordarán las condiciones de acceso, horarios, responsables, instalaciones disponibles y medidas de seguridad necesarias para realizar el servicio."
+    items: []
+  - title: "Reprogramaciones e incidencias"
+    body: "Los procedimientos para comunicar incidencias, cambiar horarios, reprogramar trabajos y solicitar servicios extraordinarios deberán quedar definidos en la propuesta o contrato aplicable."
+    items: []
+  - title: "Contacto"
+    body: "Para solicitar una cotización o resolver dudas, escribe a ventas@cleanfy.mx. La aplicación de la legislación de protección al consumidor se determinará de acuerdo con la naturaleza de cada relación y servicio."
+    items: []

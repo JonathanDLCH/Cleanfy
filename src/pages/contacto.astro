@@ -1,33 +1,38 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { readSingleton, reader } from "../lib/keystatic-reader";
+
+export const prerender = true;
+
+const contact = await readSingleton(reader.singletons.contact.read(), "contact");
 ---
 
 <BaseLayout title="Contacto | CleanFy" description="Agenda una cita o solicita una cotización personalizada para limpieza y mantenimiento con CleanFy.">
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Contacto</div>
-      <p class="eyebrow">Empecemos por conocerte</p>
-      <h1>Cuéntanos qué necesita tu espacio.</h1>
-      <p class="lead">Compártenos un poco de información y coordinamos una conversación para encontrar la mejor solución.</p>
+      <p class="eyebrow">{contact.eyebrow}</p>
+      <h1>{contact.title}</h1>
+      <p class="lead">{contact.lead}</p>
     </div>
   </section>
   <section class="section">
     <div class="container contact-grid">
       <aside class="contact-card reveal">
-        <p class="eyebrow" style="color:#d7e5a5">Conversemos</p>
-        <h2>Una buena propuesta empieza por escucharte.</h2>
-        <p>Agenda una cita o escríbenos. Nuestro equipo te ayudará a definir los siguientes pasos.</p>
-        <a class="button button-light" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una cita ↗</a>
+        <p class="eyebrow" style="color:#d7e5a5">{contact.cardEyebrow}</p>
+        <h2>{contact.cardTitle}</h2>
+        <p>{contact.cardLead}</p>
+        <a class="button button-light" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">{contact.calendarButton} ↗</a>
         <div class="contact-lines">
-          <a href="mailto:ventas@cleanfy.mx">✉ &nbsp; ventas@cleanfy.mx</a>
-          <span>⌖ &nbsp; Vicente Guerrero 6177, Col. Patrimonio, C.P. 72450</span>
-          <a href="https://www.cleanfy.mx" target="_blank" rel="noreferrer">↗ &nbsp; www.cleanfy.mx</a>
-          <a href="https://www.facebook.com/CleanFymx" target="_blank" rel="noreferrer">f &nbsp; Facebook: CleanFymx</a>
-          <a href="https://www.linkedin.com/company/cleanfy-m%C3%A9xico" target="_blank" rel="noreferrer">in &nbsp; LinkedIn: CleanFy México</a>
+          <a href={`mailto:${contact.email}`}>✉ &nbsp; {contact.email}</a>
+          <span>⌖ &nbsp; {contact.address}</span>
+          <a href={contact.website} target="_blank" rel="noreferrer">↗ &nbsp; {contact.website.replace(/^https?:\/\//, "")}</a>
+          <a href={contact.facebook} target="_blank" rel="noreferrer">f &nbsp; Facebook: CleanFymx</a>
+          <a href={contact.linkedin} target="_blank" rel="noreferrer">in &nbsp; LinkedIn: CleanFy México</a>
         </div>
       </aside>
       <div class="reveal">
-        <form class="contact-form" id="contact-form">
+        <form class="contact-form" id="contact-form" data-recipient={contact.email}>
           <div class="form-row">
             <div class="field"><label for="name">Tu nombre</label><input id="name" name="name" autocomplete="name" required /></div>
             <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
@@ -45,7 +50,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </select>
             </div>
           </div>
-          <div class="field"><label for="message">Cuéntanos un poco más</label><textarea id="message" name="message" placeholder="Tipo de espacio, áreas a atender y cualquier detalle que nos ayude a orientarte." required></textarea></div>
+          <div class="field"><label for="message">{contact.formTitle}</label><textarea id="message" name="message" placeholder="Tipo de espacio, áreas a atender y cualquier detalle que nos ayude a orientarte." required></textarea></div>
           <label class="consent"><input type="checkbox" name="privacy-consent" required /><span>Leí y acepto el <a href="aviso-de-privacidad/">Aviso de privacidad</a>. Autorizo que CleanFy use mis datos para responder esta solicitud.</span></label>
           <button class="button button-dark" type="submit">Preparar mi solicitud <span aria-hidden="true">↗</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -71,7 +76,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         "Mensaje:",
         data.get("message"),
       ].join("\n");
-      window.location.href = `mailto:ventas@cleanfy.mx?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const recipient = form.dataset.recipient;
+      if (!recipient) throw new Error("Falta configurar el correo receptor del formulario.");
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       if (status) status.textContent = "Se abrirá tu aplicación de correo para que puedas revisar y enviar tu solicitud.";
     });
   </script>

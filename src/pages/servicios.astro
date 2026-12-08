@@ -1,47 +1,39 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { readSingleton, reader } from "../lib/keystatic-reader";
 
-const areas = ["Oficinas y espacios corporativos", "Casas y residencias", "Albercas", "Baños y vestidores", "Saunas", "Areneros", "Estacionamientos", "Salones y pisos de mármol", "Patios y azoteas", "Áreas comunes", "Espacios para eventos", "Instalaciones comerciales"];
+export const prerender = true;
+
+const services = await readSingleton(reader.singletons.services.read(), "services");
 ---
 
 <BaseLayout title="Servicios de limpieza | CleanFy" description="Diagnóstico, asesoría, limpieza correctiva y planes continuos para hogares, oficinas e instalaciones.">
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Servicios</div>
-      <p class="eyebrow">Soluciones para cada necesidad</p>
-      <h1>Un servicio que comienza por entender tu espacio.</h1>
-      <p class="lead">Cuéntanos qué necesitas. Podemos empezar con un diagnóstico, acompañarte con asesoría o atender un trabajo puntual.</p>
+      <p class="eyebrow">{services.eyebrow}</p>
+      <h1>{services.title}</h1>
+      <p class="lead">{services.lead}</p>
     </div>
   </section>
   <section class="section">
     <div class="container">
-      <article class="service-detail reveal" id="diagnostico">
-        <span class="service-index">01</span>
-        <div><p class="eyebrow">Diagnóstico y evaluación</p><h2>Primero, conocemos tus instalaciones.</h2><p>Nuestro equipo revisa el estado de las áreas, las superficies y el servicio actual. Evaluamos rutinas, bitácoras y controles para ayudarte a identificar prioridades y oportunidades de mejora.</p><ul class="check-list"><li>Recorrido y revisión de áreas e instalaciones.</li><li>Evaluación de prácticas y controles de limpieza actuales.</li><li>Observaciones y recomendaciones para los siguientes pasos.</li></ul></div>
-        <a class="text-link" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una cita ↗</a>
-      </article>
-      <article class="service-detail reveal" id="asesoria">
-        <span class="service-index">02</span>
-        <div><p class="eyebrow">Asesoría especializada</p><h2>Un plan con dirección y propósito.</h2><p>Diseñamos contigo un Plan Integral CleanFy de nueve elementos. A partir de una entrevista, podemos preparar un entregable específico o desarrollar el plan de manera integral, de acuerdo con tus necesidades.</p><ul class="check-list"><li>Recomendaciones claras para organizar el servicio.</li><li>Prioridades, rutinas y seguimiento a la medida.</li><li>Entregables acordados previamente contigo.</li></ul></div>
-        <a class="text-link" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una cita ↗</a>
-      </article>
-      <article class="service-detail reveal" id="correctivo">
-        <span class="service-index">03</span>
-        <div><p class="eyebrow">Limpieza correctiva</p><h2>Una puesta a punto cuando más la necesitas.</h2><p>Organizamos cuadrillas para limpieza profunda y sanitización, en intervenciones extraordinarias o programadas. El tamaño del equipo y el alcance se definen tras conocer el sitio y el trabajo requerido.</p><ul class="check-list"><li>Limpieza de albercas, patios y azoteas.</li><li>Atención posterior a eventos o situaciones específicas.</li><li>Cuadrillas dimensionadas según el proyecto.</li></ul></div>
-        <a class="text-link" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una cita ↗</a>
-      </article>
-      <article class="service-detail reveal" id="continuo">
-        <span class="service-index">04</span>
-        <div><p class="eyebrow">Pólizas de servicio continuo</p><h2>Un cuidado constante, diseñado a tu operación.</h2><p>Definimos frecuencia, tareas, equipo, insumos y supervisión según tus instalaciones. Compara los niveles Básico, Estándar y Premium, y platiquemos sobre el que mejor se ajusta.</p></div>
-        <a class="text-link" href="polizas/">Conoce las pólizas ↗</a>
-      </article>
+      {services.offerings.map((service, index) => <article class="service-detail reveal" id={["diagnostico", "asesoria", "correctivo", "continuo"][index] || `servicio-${index + 1}`}>
+        <span class="service-index">{String(index + 1).padStart(2, "0")}</span>
+        <div><p class="eyebrow">{service.eyebrow}</p><h2>{service.title}</h2><p>{service.body}</p>
+          {service.items.length > 0 && <ul class="check-list">{service.items.map((item) => <li>{item}</li>)}</ul>}
+        </div>
+        {index === 3
+          ? <a class="text-link" href="polizas/">Conoce las pólizas ↗</a>
+          : <a class="text-link" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una cita ↗</a>}
+      </article>)}
     </div>
   </section>
   <section class="section" style="background:#f0f1e8">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Áreas que podemos atender</p><h2>De los espacios cotidianos a los más especializados.</h2><p>El alcance se confirma después de conocer las características y condiciones de cada instalación.</p></div>
-      <div class="areas-grid">{areas.map((area) => <span class="area-chip">{area}</span>)}</div>
+      <div class="section-head reveal"><p class="eyebrow">{services.areasEyebrow}</p><h2>{services.areasTitle}</h2><p>{services.areasLead}</p></div>
+      <div class="areas-grid">{services.areas.map((area) => <span class="area-chip">{area}</span>)}</div>
     </div>
   </section>
-  <section class="section-tight"><div class="container"><div class="cta-panel reveal"><h2>¿No sabes por dónde empezar? Lo vemos juntos.</h2><a class="button button-dark" href="contacto/">Cuéntanos tu necesidad ↗</a></div></div></section>
+  <section class="section-tight"><div class="container"><div class="cta-panel reveal"><h2>{services.closingTitle}</h2><a class="button button-dark" href="contacto/">{services.closingButton} ↗</a></div></div></section>
 </BaseLayout>

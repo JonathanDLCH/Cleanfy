@@ -1,0 +1,237 @@
+import { config, fields, singleton } from "@keystatic/core";
+
+const text = (label: string) => fields.text({ label });
+const paragraph = (label: string) => fields.text({ label, multiline: true });
+const textList = (label: string) =>
+  fields.array(fields.text({ label: "Texto" }), { label });
+const cards = (label: string) =>
+  fields.array(
+    fields.object({
+      title: text("Título"),
+      body: paragraph("Descripción"),
+    }),
+    { label },
+  );
+const contentSections = (label: string) =>
+  fields.array(
+    fields.object({
+      title: text("Título"),
+      body: paragraph("Contenido"),
+      items: textList("Puntos"),
+    }),
+    { label },
+  );
+const legalPage = (label: string, path: string) =>
+  singleton({
+    label,
+    path,
+    schema: {
+      eyebrow: text("Etiqueta"),
+      title: text("Título"),
+      lead: paragraph("Introducción"),
+      updatedAt: text("Última actualización"),
+      notice: paragraph("Aviso destacado"),
+      sections: contentSections("Secciones"),
+    },
+  });
+
+export default config({
+  storage: {
+    kind: "cloud",
+  },
+  cloud: {
+    project: "cleanfy/cleanfy",
+  },
+  singletons: {
+    home: singleton({
+      label: "Inicio",
+      path: "src/content/pages/home",
+      schema: {
+        heroEyebrow: text("Portada · etiqueta"),
+        heroTitle: text("Portada · título"),
+        heroEmphasis: text("Portada · frase destacada"),
+        heroTail: text("Portada · cierre del título"),
+        heroLead: paragraph("Portada · descripción"),
+        heroNote: text("Portada · nota"),
+        heroNoteDetail: text("Portada · detalle de la nota"),
+        trustIntro: text("Franja de confianza · introducción"),
+        trustPoints: textList("Franja de confianza · puntos"),
+        introEyebrow: text("Presentación · etiqueta"),
+        introTitle: text("Presentación · título"),
+        introLead: paragraph("Presentación · descripción"),
+        introPoints: textList("Presentación · puntos"),
+        introCardTitle: text("Tarjeta de presentación · título"),
+        introCardBody: paragraph("Tarjeta de presentación · contenido"),
+        stats: fields.array(
+          fields.object({
+            value: text("Cifra o dato"),
+            label: text("Descripción"),
+          }),
+          { label: "Datos destacados" },
+        ),
+        servicesEyebrow: text("Servicios · etiqueta"),
+        servicesTitle: text("Servicios · título"),
+        servicesLead: paragraph("Servicios · introducción"),
+        services: cards("Tarjetas de servicios"),
+        methodEyebrow: text("Método · etiqueta"),
+        methodTitle: text("Método · título"),
+        methodLead: paragraph("Método · introducción"),
+        methodSteps: cards("Pasos del método"),
+        policiesEyebrow: text("Pólizas · etiqueta"),
+        policiesTitle: text("Pólizas · título"),
+        policiesLead: paragraph("Pólizas · introducción"),
+        plans: fields.array(
+          fields.object({
+            tag: text("Categoría"),
+            title: text("Nombre"),
+            body: paragraph("Descripción"),
+            points: textList("Puntos destacados"),
+          }),
+          { label: "Tarjetas de pólizas" },
+        ),
+        pricingNote: paragraph("Pólizas · nota de precios"),
+        closingTitle: text("Cierre · título"),
+        closingButton: text("Cierre · botón"),
+      },
+    }),
+    about: singleton({
+      label: "Nosotros",
+      path: "src/content/pages/about",
+      schema: {
+        eyebrow: text("Portada · etiqueta"),
+        title: text("Portada · título"),
+        lead: paragraph("Portada · introducción"),
+        storyEyebrow: text("Quiénes somos · etiqueta"),
+        storyTitle: text("Quiénes somos · título"),
+        storyLead: paragraph("Quiénes somos · introducción"),
+        storyDetail: paragraph("Quiénes somos · detalle"),
+        valuesHeading: text("Misión, visión y compromiso · título"),
+        missionTitle: text("Misión · título"),
+        mission: paragraph("Misión · contenido"),
+        visionTitle: text("Visión · título"),
+        vision: paragraph("Visión · contenido"),
+        commitmentTitle: text("Compromiso · título"),
+        commitment: paragraph("Compromiso · contenido"),
+        strategyEyebrow: text("Estrategia · etiqueta"),
+        strategyTitle: text("Estrategia · título"),
+        strategyLead: paragraph("Estrategia · introducción"),
+        pillars: cards("Pilares de servicio"),
+        valuesEyebrow: text("Valores · etiqueta"),
+        valuesTitle: text("Valores · título"),
+        values: cards("Valores"),
+        closingTitle: text("Cierre · título"),
+        closingButton: text("Cierre · botón"),
+      },
+    }),
+    services: singleton({
+      label: "Servicios",
+      path: "src/content/pages/services",
+      schema: {
+        eyebrow: text("Portada · etiqueta"),
+        title: text("Portada · título"),
+        lead: paragraph("Portada · introducción"),
+        offerings: fields.array(
+          fields.object({
+            eyebrow: text("Categoría"),
+            title: text("Título"),
+            body: paragraph("Descripción"),
+            items: textList("Puntos destacados"),
+          }),
+          { label: "Servicios" },
+        ),
+        areasEyebrow: text("Áreas · etiqueta"),
+        areasTitle: text("Áreas · título"),
+        areasLead: paragraph("Áreas · introducción"),
+        areas: textList("Áreas atendidas"),
+        closingTitle: text("Cierre · título"),
+        closingButton: text("Cierre · botón"),
+      },
+    }),
+    policies: singleton({
+      label: "Pólizas",
+      path: "src/content/pages/policies",
+      schema: {
+        eyebrow: text("Portada · etiqueta"),
+        title: text("Portada · título"),
+        lead: paragraph("Portada · introducción"),
+        plans: fields.array(
+          fields.object({
+            id: text("Identificador de la póliza"),
+            tag: text("Categoría"),
+            name: text("Nombre"),
+            subtitle: text("Subtítulo"),
+            description: paragraph("Descripción"),
+            price: text("Precio de referencia"),
+            unit: text("Unidad o condiciones del precio"),
+            points: textList("Alcances incluidos"),
+          }),
+          { label: "Pólizas disponibles" },
+        ),
+        pricingNote: paragraph("Nota de precios"),
+        comparisonEyebrow: text("Comparativo · etiqueta"),
+        comparisonTitle: text("Comparativo · título"),
+        comparisonRows: fields.array(
+          fields.object({
+            area: text("Alcance"),
+            basic: text("Básica"),
+            standard: text("Estándar"),
+            premium: text("Premium"),
+          }),
+          { label: "Filas comparativas" },
+        ),
+        equipmentEyebrow: text("Equipamiento · etiqueta"),
+        equipmentTitle: text("Equipamiento · título"),
+        equipmentLead: paragraph("Equipamiento · introducción"),
+        equipment: textList("Equipamiento"),
+        equipmentNote: paragraph("Nota de equipamiento"),
+        closingTitle: text("Cierre · título"),
+        closingButton: text("Cierre · botón"),
+      },
+    }),
+    benefits: singleton({
+      label: "Beneficios",
+      path: "src/content/pages/benefits",
+      schema: {
+        eyebrow: text("Portada · etiqueta"),
+        title: text("Portada · título"),
+        lead: paragraph("Portada · introducción"),
+        benefitsEyebrow: text("Beneficios · etiqueta"),
+        benefitsTitle: text("Beneficios · título"),
+        benefitsLead: paragraph("Beneficios · introducción"),
+        benefits: cards("Beneficios"),
+        trustEyebrow: text("Confianza · etiqueta"),
+        trustTitle: text("Confianza · título"),
+        trustLead: paragraph("Confianza · introducción"),
+        trustPoints: cards("Compromisos de servicio"),
+        complianceEyebrow: text("Cumplimiento · etiqueta"),
+        complianceTitle: text("Cumplimiento · título"),
+        complianceLead: paragraph("Cumplimiento · contenido"),
+        closingTitle: text("Cierre · título"),
+        closingButton: text("Cierre · botón"),
+      },
+    }),
+    contact: singleton({
+      label: "Contacto",
+      path: "src/content/pages/contact",
+      schema: {
+        eyebrow: text("Portada · etiqueta"),
+        title: text("Portada · título"),
+        lead: paragraph("Portada · introducción"),
+        cardEyebrow: text("Tarjeta de contacto · etiqueta"),
+        cardTitle: text("Tarjeta de contacto · título"),
+        cardLead: paragraph("Tarjeta de contacto · descripción"),
+        email: text("Correo de ventas"),
+        address: text("Domicilio de contacto"),
+        website: text("Página web"),
+        facebook: text("Facebook"),
+        linkedin: text("LinkedIn"),
+        calendarButton: text("Texto del botón de agenda"),
+        formTitle: text("Formulario · título"),
+      },
+    }),
+    privacy: legalPage("Aviso de privacidad", "src/content/pages/privacy"),
+    cookies: legalPage("Aviso de cookies", "src/content/pages/cookies"),
+    terms: legalPage("Términos del servicio", "src/content/pages/terms"),
+    legal: legalPage("Aviso legal", "src/content/pages/legal"),
+  },
+});

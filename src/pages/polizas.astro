@@ -1,46 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { readSingleton, reader } from "../lib/keystatic-reader";
 
-const plans = [
-  {
-    id: "basica", tag: "Esencial", name: "Continua Básica", subtitle: "Eficiencia en lo esencial", description: "Para quienes buscan un servicio funcional que ayude a mantener las áreas en condiciones adecuadas.", price: "Desde $14,000 MXN", unit: "por elemento al mes · más IVA",
-    points: ["Limpieza de pisos, baños y mobiliario", "Retiro diario de residuos", "Mantenimiento básico de superficies comunes", "Reporte semanal de observaciones", "Herramientas manuales y productos estándar", "Personal capacitado y supervisión mensual"],
-  },
-  {
-    id: "estandar", tag: "Equilibrada", name: "Continua Estándar", subtitle: "Más cuidado y seguimiento", description: "Para operaciones que requieren más atención a la higiene, prevención y supervisión.", price: "Cotización personalizada", unit: "de acuerdo con el alcance",
-    points: ["Todo lo incluido en la póliza Básica", "Limpieza y desinfección diaria de áreas comunes", "Mantenimiento preventivo básico", "Separación selectiva de residuos", "Registro digital de tareas e incidencias", "Personal con capacitación intermedia y supervisión quincenal"],
-  },
-  {
-    id: "premium", tag: "Avanzada", name: "Continua Premium", subtitle: "Cuidado de alto nivel", description: "Para espacios que demandan mayor profundidad, tecnología y supervisión cercana.", price: "Desde $18,000 MXN", unit: "por elemento al mes · cotización final a confirmar",
-    points: ["Limpieza profunda de áreas y espacios de difícil acceso", "Plan preventivo de mantenimiento de superficies", "Productos especializados seleccionados según el área", "Reportes digitales detallados y seguimiento", "Equipos mecánicos avanzados según alcance", "Supervisión semanal y auditorías de calidad"],
-  },
-];
+export const prerender = true;
 
-const comparison = [
-  ["Limpieza de áreas generales", "Incluida", "Incluida", "Incluida"],
-  ["Retiro de residuos", "Diario", "Diario", "Diario"],
-  ["Desinfección de áreas comunes", "Básica", "Diaria", "Profunda, según área"],
-  ["Registro y reportes", "Semanal", "Digital básico", "Digital detallado"],
-  ["Supervisión", "Mensual", "Quincenal", "Semanal"],
-  ["Equipos especializados", "No incluidos", "Según necesidad", "Según alcance"],
-  ["Plan preventivo", "—", "Básico", "Personalizado"],
-];
+const policies = await readSingleton(reader.singletons.policies.read(), "policies");
 ---
 
 <BaseLayout title="Pólizas de limpieza continua | CleanFy" description="Compara las pólizas Básica, Estándar y Premium de CleanFy. Alcances y cotización personalizados.">
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Pólizas</div>
-      <p class="eyebrow">Cuidado continuo</p>
-      <h1>El cuidado ideal se ajusta a tu forma de trabajar.</h1>
-      <p class="lead">Tres niveles de servicio para encontrar el equilibrio entre alcance, frecuencia y supervisión que necesita tu espacio.</p>
+      <p class="eyebrow">{policies.eyebrow}</p>
+      <h1>{policies.title}</h1>
+      <p class="lead">{policies.lead}</p>
     </div>
   </section>
   <section class="section">
     <div class="container">
       <div class="section-head reveal"><p class="eyebrow">Compara tus opciones</p><h2>Un punto de partida para diseñar tu plan.</h2><p>Los alcances, horarios, insumos y recursos finales se validan durante el diagnóstico y la cotización.</p></div>
       <div class="pricing-cards">
-        {plans.map((plan, index) => (
+        {policies.plans.map((plan, index) => (
           <article class:list={["pricing-card", { featured: index === 1 }]} id={plan.id}>
             <span class="pill">{plan.tag}</span>
             <h3>{plan.name}</h3>
@@ -51,16 +31,16 @@ const comparison = [
           </article>
         ))}
       </div>
-      <p class="pricing-note">Los montos indicados son referencias sujetas a confirmación, alcance, horarios, ubicación y condiciones del servicio. La propuesta final y los impuestos aplicables se especificarán en la cotización y contrato.</p>
+      <p class="pricing-note">{policies.pricingNote}</p>
     </div>
   </section>
   <section class="section-tight" style="background:#f0f1e8">
     <div class="container">
-      <div class="section-head reveal"><p class="eyebrow">Vista rápida</p><h2>¿Qué cambia entre una póliza y otra?</h2></div>
+      <div class="section-head reveal"><p class="eyebrow">{policies.comparisonEyebrow}</p><h2>{policies.comparisonTitle}</h2></div>
       <div class="comparison-wrap">
         <table class="comparison-table">
           <thead><tr><th>Alcance</th><th>Básica</th><th>Estándar</th><th>Premium</th></tr></thead>
-          <tbody>{comparison.map((row) => <tr>{row.map((cell, index) => index === 0 ? <td><strong>{cell}</strong></td> : <td>{cell}</td>)}</tr>)}</tbody>
+          <tbody>{policies.comparisonRows.map((row) => <tr><td><strong>{row.area}</strong></td><td>{row.basic}</td><td>{row.standard}</td><td>{row.premium}</td></tr>)}</tbody>
         </table>
       </div>
       <p class="pricing-note">Esta tabla es un resumen orientativo; no sustituye la propuesta personalizada ni las condiciones acordadas para cada instalación.</p>
@@ -68,9 +48,9 @@ const comparison = [
   </section>
   <section class="section">
     <div class="container split">
-      <div class="reveal"><p class="eyebrow">También cuidamos el equipo</p><h2>Las herramientas correctas hacen una diferencia.</h2><p class="lead">Elegimos herramientas, productos y equipo de protección de acuerdo con la superficie, la tarea y las condiciones del sitio.</p></div>
-      <div class="reveal"><ul class="check-list"><li>Herramientas manuales, mopas y aspiradoras.</li><li>Equipos mecánicos y de alta presión, según el alcance.</li><li>Accesorios para cristales, baños y superficies especiales.</li><li>Equipo de protección personal acorde con la actividad.</li><li>Insumos definidos en la propuesta de servicio.</li></ul><p class="pricing-note">El equipamiento específico y los insumos incluidos se detallan en cada cotización.</p></div>
+      <div class="reveal"><p class="eyebrow">{policies.equipmentEyebrow}</p><h2>{policies.equipmentTitle}</h2><p class="lead">{policies.equipmentLead}</p></div>
+      <div class="reveal"><ul class="check-list">{policies.equipment.map((item) => <li>{item}</li>)}</ul><p class="pricing-note">{policies.equipmentNote}</p></div>
     </div>
   </section>
-  <section class="section-tight"><div class="container"><div class="cta-panel reveal"><h2>Cuéntanos tus prioridades. Armemos el alcance juntos.</h2><a class="button button-dark" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda tu diagnóstico ↗</a></div></div></section>
+  <section class="section-tight"><div class="container">  <div class="cta-panel reveal"><h2>{policies.closingTitle}</h2><a class="button button-dark" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">{policies.closingButton} ↗</a></div></div></section>
 </BaseLayout>

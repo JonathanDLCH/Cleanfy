@@ -1,0 +1,30 @@
+eyebrow: "Privacidad y datos personales"
+title: "Aviso de privacidad."
+lead: "Queremos que sepas qué información usamos, para qué y cómo puedes ejercer tus derechos."
+updatedAt: "8 de diciembre de 2026"
+notice: "Borrador para revisión antes de publicar. La razón social y el domicilio fiscal del responsable deben confirmarse. Esta información no sustituye una revisión legal."
+sections:
+  - title: "1. Responsable y domicilio"
+    body: "El responsable del tratamiento es [razón social que debe confirmar CleanFy], con domicilio de contacto en Vicente Guerrero 6177, colonia Patrimonio, C.P. 72450, México. Para consultas de privacidad puedes escribir a juridico@cleanfy.mx."
+    items: []
+  - title: "2. Datos que podemos tratar"
+    body: "Si nos contactas, podemos recibir tu nombre, correo electrónico, nombre de empresa o residencia, tipo de servicio de interés y la información que incluyas en tu mensaje. Te pedimos no compartir datos personales sensibles por medio de este sitio."
+    items: []
+  - title: "3. Finalidades"
+    body: "Este sitio no incluye cuentas de usuario, pagos ni herramientas de analítica o publicidad. El formulario abre una aplicación de correo en tu dispositivo; el sitio no almacena ni envía el contenido del formulario a un servidor."
+    items:
+      - "Responder tus solicitudes de información y cotización."
+      - "Coordinar citas, diagnósticos y seguimiento comercial."
+      - "Atender preguntas relacionadas con nuestros servicios y este aviso."
+  - title: "4. Cookies y tecnologías similares"
+    body: "Este sitio utiliza almacenamiento local para recordar tu preferencia de cookies. No activa cookies analíticas o publicitarias. Algunas fotografías se cargan desde Unsplash, proveedor que puede recibir datos técnicos de la conexión del navegador. Consulta el Aviso de cookies."
+    items: []
+  - title: "5. Derechos ARCO y revocación del consentimiento"
+    body: "Puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento, así como revocar el consentimiento cuando corresponda, escribiendo a juridico@cleanfy.mx con el asunto “Privacidad - derechos ARCO”. Incluye tu nombre, un medio para responder, el derecho que deseas ejercer y la información que permita localizar los datos. Para acreditar identidad podrían solicitarse datos adicionales proporcionales a la petición.\n\nCleanFy responderá conforme a los plazos y procedimientos previstos en la legislación aplicable. La cancelación u oposición puede estar sujeta a excepciones legales y a la conservación de información necesaria para cumplir obligaciones aplicables."
+    items: []
+  - title: "6. Transferencias y conservación"
+    body: "No se prevén transferencias de datos personales a terceros para fines de publicidad. Los datos pueden ser tratados por proveedores que apoyan la operación del sitio o la atención de solicitudes, bajo las condiciones que correspondan. Se conservarán solo durante el tiempo necesario para atender la solicitud y cumplir obligaciones aplicables."
+    items: []
+  - title: "7. Cambios a este aviso"
+    body: "Publicaremos cualquier modificación en esta página con su fecha de actualización. Para consultas, escríbenos a juridico@cleanfy.mx."
+    items: []

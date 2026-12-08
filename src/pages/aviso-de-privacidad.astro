@@ -1,27 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { readSingleton, reader } from "../lib/keystatic-reader";
+
+export const prerender = true;
+
+const privacy = await readSingleton(reader.singletons.privacy.read(), "privacy");
 ---
 
-<BaseLayout title="Aviso de privacidad | CleanFy" description="Información sobre el tratamiento de datos personales en el sitio web de CleanFy.">
-  <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Aviso de privacidad</div><p class="eyebrow">Privacidad y datos personales</p><h1>Aviso de privacidad.</h1><p class="lead">Queremos que sepas qué información usamos, para qué y cómo puedes ejercer tus derechos.</p></div></section>
+<BaseLayout title={`${privacy.title} | CleanFy`} description={privacy.lead}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="./">Inicio</a><span>/</span> Aviso de privacidad</div>
+      <p class="eyebrow">{privacy.eyebrow}</p>
+      <h1>{privacy.title}</h1>
+      <p class="lead">{privacy.lead}</p>
+    </div>
+  </section>
   <section class="section"><div class="container prose">
-    <div class="legal-note"><strong>Borrador para revisión antes de publicar.</strong> La razón social y el domicilio fiscal del responsable deben confirmarse. Esta información no sustituye una revisión legal.</div>
-    <p><strong>Última actualización:</strong> 8 de diciembre de 2026.</p>
-    <h2>1. Responsable y domicilio</h2>
-    <p>El responsable del tratamiento es <strong>[razón social que debe confirmar CleanFy]</strong>, con domicilio de contacto en Vicente Guerrero 6177, colonia Patrimonio, C.P. 72450, México. Para consultas de privacidad puedes escribir a <a href="mailto:juridico@cleanfy.mx">juridico@cleanfy.mx</a>.</p>
-    <h2>2. Datos que podemos tratar</h2>
-    <p>Si nos contactas, podemos recibir tu nombre, correo electrónico, nombre de empresa o residencia, tipo de servicio de interés y la información que incluyas en tu mensaje. Te pedimos no compartir datos personales sensibles por medio de este sitio.</p>
-    <h2>3. Finalidades</h2>
-    <ul><li>Responder tus solicitudes de información y cotización.</li><li>Coordinar citas, diagnósticos y seguimiento comercial.</li><li>Atender preguntas relacionadas con nuestros servicios y este aviso.</li></ul>
-    <p>Este sitio no incluye cuentas de usuario, pagos ni herramientas de analítica o publicidad. El formulario abre una aplicación de correo en tu dispositivo; el sitio no almacena ni envía el contenido del formulario a un servidor.</p>
-    <h2>4. Cookies y tecnologías similares</h2>
-    <p>El sitio utiliza almacenamiento local del navegador únicamente para recordar tu preferencia de cookies. No instalamos cookies analíticas o publicitarias. Las fotografías del sitio se solicitan a un proveedor externo de imágenes (Unsplash), por lo que dicho proveedor puede recibir datos técnicos de la conexión del navegador. Consulta el <a href="aviso-de-cookies/">Aviso de cookies</a>.</p>
-    <h2>5. Derechos ARCO y revocación del consentimiento</h2>
-    <p>Puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento, así como revocar el consentimiento cuando corresponda, escribiendo a <a href="mailto:juridico@cleanfy.mx">juridico@cleanfy.mx</a> con el asunto “Privacidad - derechos ARCO”. Incluye tu nombre, un medio para responder, el derecho que deseas ejercer y la información que permita localizar los datos. Para acreditar identidad podrían solicitarse datos adicionales proporcionales a la petición.</p>
-    <p>CleanFy responderá conforme a los plazos y procedimientos previstos en la legislación aplicable. La cancelación u oposición puede estar sujeta a excepciones legales y a la conservación de información necesaria para cumplir obligaciones aplicables.</p>
-    <h2>6. Transferencias y conservación</h2>
-    <p>No se prevén transferencias de datos personales a terceros para fines de publicidad. Los datos pueden ser tratados por proveedores que apoyan la operación del sitio o la atención de solicitudes, bajo las condiciones que correspondan. Se conservarán solo durante el tiempo necesario para atender la solicitud y cumplir obligaciones aplicables.</p>
-    <h2>7. Cambios a este aviso</h2>
-    <p>Publicaremos cualquier modificación en esta página con su fecha de actualización. Para consultas, escríbenos a <a href="mailto:juridico@cleanfy.mx">juridico@cleanfy.mx</a>.</p>
+    {privacy.notice && <div class="legal-note"><strong>{privacy.notice}</strong></div>}
+    <p><strong>Última actualización:</strong> {privacy.updatedAt}.</p>
+    {privacy.sections.map((section) => <section>
+      <h2>{section.title}</h2>
+      {section.body && section.body.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+      {section.items.length > 0 && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+    </section>)}
   </div></section>
 </BaseLayout>

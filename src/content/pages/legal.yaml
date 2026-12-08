@@ -1,0 +1,29 @@
+eyebrow: "Información corporativa"
+title: "Aviso legal."
+lead: "Identificación del sitio y canales de contacto de CleanFy."
+updatedAt: "8 de diciembre de 2026"
+notice: "Datos por completar antes de publicar. La razón social, domicilio fiscal, RFC, teléfono y situación de registro de marca no se proporcionaron. Verifica los datos con el área legal antes de afirmar que la marca está registrada."
+sections:
+  - title: "Identificación"
+    body: ""
+    items:
+      - "Nombre comercial: CleanFy / CleanFy México."
+      - "Razón social: [pendiente de confirmación]."
+      - "Domicilio fiscal: [pendiente de confirmación]."
+      - "RFC: [pendiente de confirmación]."
+      - "Marca: CleanFy. No se incluye la leyenda de marca registrada hasta confirmar su registro."
+      - "Correo de contacto: ventas@cleanfy.mx."
+      - "Domicilio de contacto proporcionado: Vicente Guerrero 6177, colonia Patrimonio, C.P. 72450."
+  - title: "Otros contactos"
+    body: ""
+    items:
+      - "Capital humano: capital.humano@cleanfy.mx"
+      - "Contabilidad: contabilidad@cleanfy.mx"
+      - "Asuntos jurídicos: juridico@cleanfy.mx"
+      - "Operaciones: operaciones@cleanfy.com"
+  - title: "Uso del sitio"
+    body: "El contenido del sitio se proporciona con fines informativos sobre los servicios. Los nombres, logotipos, textos y demás elementos identificativos no deben reproducirse sin autorización de sus titulares. La información comercial específica se confirma en la cotización o contrato correspondiente."
+    items: []
+  - title: "Prácticas ambientales"
+    body: "CleanFy busca seleccionar productos eficientes y adecuados para cada servicio, considerando la seguridad de las personas y el cuidado de las instalaciones. Las prácticas y productos concretos se describirán en la propuesta aplicable."
+    items: []
