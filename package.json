@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "start": "node ./dist/server/entry.mjs",
-    "preview": "astro preview",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "wrangler dev",
     "check": "astro check"
   },
   "devDependencies": {
@@ -21,7 +21,7 @@
     "wrangler": "^4.172.0"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.15",
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/react": "^7.1.9",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
