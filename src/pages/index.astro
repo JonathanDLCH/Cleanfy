@@ -1,0 +1,147 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const services = [
+  { number: "01", title: "Diagnóstico y evaluación", text: "Conocemos tus instalaciones, revisamos las condiciones actuales y detectamos oportunidades de mejora.", icon: "search", href: "/servicios/#diagnostico" },
+  { number: "02", title: "Asesoría especializada", text: "Diseñamos un plan integral de limpieza a partir de tus prioridades, espacios y operación.", icon: "plan", href: "/servicios/#asesoria" },
+  { number: "03", title: "Limpieza correctiva", text: "Cuadrillas para limpiezas profundas, sanitización y trabajos puntuales o programados.", icon: "spark", href: "/servicios/#correctivo" },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Limpieza integral · México</p>
+        <h1>Un espacio limpio. <em>Otra forma</em> de sentirte.</h1>
+        <p class="lead">Planes de limpieza y mantenimiento hechos a la medida de tu hogar, empresa o instalación.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="/contacto/">Diseñemos tu plan <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="/servicios/">Conoce nuestros servicios</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> Personas, método y tecnología, trabajando en equipo.</div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" alt="Espacio de trabajo luminoso y ordenado" fetchpriority="high" />
+        </div>
+        <div class="hero-plant" aria-hidden="true"><i></i></div>
+        <div class="hero-stamp">Cuidamos cada detalle<span>CleanFy · desde 2021</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="La propuesta CleanFy">
+    <div class="container trust-inner">
+      <span class="trust-label">Un aliado para cuidar tus espacios, de principio a fin.</span>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">✳</span> Planes a tu medida</div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">✓</span> Personal capacitado</div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">◉</span> Supervisión y seguimiento</div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌁</span> Operando desde 2021</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-visual reveal">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Interior residencial cuidado y acogedor" loading="lazy" />
+        <div class="note-card"><strong>Más que limpieza.</strong><span>Un equipo que entiende lo que tu espacio necesita.</span></div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Bienvenido a CleanFy</p>
+        <h2>Tu espacio merece un cuidado pensado para él.</h2>
+        <p class="lead">Creamos soluciones de limpieza y sanitización para que hogares, oficinas e instalaciones se sientan impecables, seguras y listas para disfrutar.</p>
+        <ul class="check-list">
+          <li>Planes claros, personalizados y fáciles de supervisar.</li>
+          <li>Personal capacitado y acompañamiento constante.</li>
+          <li>Una metodología integral que mira cada detalle.</li>
+        </ul>
+        <a class="text-link" href="/nosotros/">Conoce nuestra forma de trabajar <span aria-hidden="true">↗</span></a>
+        <div class="stats-row">
+          <div class="stat"><strong>2021</strong><span>El año en que comenzamos a operar</span></div>
+          <div class="stat"><strong>9</strong><span>Elementos en nuestro plan integral</span></div>
+          <div class="stat"><strong>1:1</strong><span>Atención diseñada para cada espacio</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f0f1e8">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cómo podemos ayudarte</p>
+        <h2>La solución correcta empieza por escucharte.</h2>
+        <p>Desde una primera evaluación hasta un servicio recurrente: encontramos contigo el nivel de cuidado ideal.</p>
+      </div>
+      <div class="cards-grid">
+        {services.map((service) => (
+          <article class="service-card reveal">
+            <div class="card-icon" aria-hidden="true">
+              {service.icon === "search" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 11h5.5M10.8 8v6"/></svg>}
+              {service.icon === "plan" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3.8h8l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M14.5 4v5h5M8 13h8M8 17h8"/></svg>}
+              {service.icon === "spark" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>}
+            </div>
+            <p class="eyebrow">{service.number} · Soluciones</p>
+            <h3>{service.title}</h3>
+            <p>{service.text}</p>
+            <a class="text-link" href={service.href}>Descubre más <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="method-band">
+    <div class="container method-layout">
+      <div class="reveal">
+        <p class="eyebrow">Nuestro método</p>
+        <h2>Una limpieza bien hecha se nota. Y se puede comprobar.</h2>
+        <p>Unimos experiencia, acompañamiento y herramientas de gestión para cuidar las condiciones de cada espacio.</p>
+        <a class="button button-light" href="/nosotros/#metodo">Conoce nuestro método <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="method-steps">
+        <article class="method-step reveal"><span class="method-number">01</span><div><h3>Escuchamos</h3><p>Entendemos el uso, las prioridades y las condiciones de tus áreas.</p></div></article>
+        <article class="method-step reveal"><span class="method-number">02</span><div><h3>Diseñamos</h3><p>Definimos tareas, frecuencias y recursos con un plan integral.</p></div></article>
+        <article class="method-step reveal"><span class="method-number">03</span><div><h3>Atendemos</h3><p>Personal capacitado pone en marcha el plan con cuidado y criterio.</p></div></article>
+        <article class="method-step reveal"><span class="method-number">04</span><div><h3>Mejoramos</h3><p>Supervisamos, comunicamos avances y ajustamos cuando hace falta.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Servicio continuo</p>
+        <h2>El nivel de cuidado que tu operación necesita.</h2>
+        <p>Tres opciones de póliza para comenzar una conversación. El alcance y la propuesta final se definen contigo.</p>
+      </div>
+      <div class="pricing-cards">
+        <article class="pricing-card reveal">
+          <span class="pill">Esencial</span><h3>Básica</h3><p>Para mantener las áreas comunes en buenas condiciones, con atención funcional.</p>
+          <ul><li>Limpieza de áreas generales</li><li>Retiro de residuos</li><li>Supervisión mensual</li></ul>
+          <a class="button button-outline" href="/polizas/#basica">Ver alcance</a>
+        </article>
+        <article class="pricing-card featured reveal">
+          <span class="pill">Equilibrada</span><h3>Estándar</h3><p>Un servicio más completo, con atención preventiva y seguimiento digital.</p>
+          <ul><li>Todo lo incluido en Básica</li><li>Supervisión quincenal</li><li>Registro de tareas y seguimiento</li></ul>
+          <a class="button button-dark" href="/polizas/#estandar">Ver alcance</a>
+        </article>
+        <article class="pricing-card reveal">
+          <span class="pill">Avanzada</span><h3>Premium</h3><p>Mayor profundidad, tecnología y supervisión para espacios exigentes.</p>
+          <ul><li>Limpieza profunda especializada</li><li>Supervisión y auditorías semanales</li><li>Reportes digitales detallados</li></ul>
+          <a class="button button-outline" href="/polizas/#premium">Ver alcance</a>
+        </article>
+      </div>
+      <p class="pricing-note">El costo depende del diagnóstico, la cantidad de elementos, los horarios y el alcance. Solicita una cotización personalizada.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <h2>Hablemos de cómo se sentiría un espacio mejor cuidado.</h2>
+        <a class="button button-dark" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una conversación <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Contacto | CleanFy" description="Agenda una cita o solicita una cotización personalizada para limpieza y mantenimiento con CleanFy.">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Inicio</a><span>/</span> Contacto</div>
+      <p class="eyebrow">Empecemos por conocerte</p>
+      <h1>Cuéntanos qué necesita tu espacio.</h1>
+      <p class="lead">Compártenos un poco de información y coordinamos una conversación para encontrar la mejor solución.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact-grid">
+      <aside class="contact-card reveal">
+        <p class="eyebrow" style="color:#d7e5a5">Conversemos</p>
+        <h2>Una buena propuesta empieza por escucharte.</h2>
+        <p>Agenda una cita o escríbenos. Nuestro equipo te ayudará a definir los siguientes pasos.</p>
+        <a class="button button-light" href="https://calendar.app.google/fPdXqhY1ozyjoZtJ8" target="_blank" rel="noreferrer">Agenda una cita ↗</a>
+        <div class="contact-lines">
+          <a href="mailto:ventas@cleanfy.mx">✉ &nbsp; ventas@cleanfy.mx</a>
+          <span>⌖ &nbsp; Vicente Guerrero 6177, Col. Patrimonio, C.P. 72450</span>
+          <a href="https://www.cleanfy.mx" target="_blank" rel="noreferrer">↗ &nbsp; www.cleanfy.mx</a>
+          <a href="https://www.facebook.com/CleanFymx" target="_blank" rel="noreferrer">f &nbsp; Facebook: CleanFymx</a>
+          <a href="https://www.linkedin.com/company/cleanfy-m%C3%A9xico" target="_blank" rel="noreferrer">in &nbsp; LinkedIn: CleanFy México</a>
+        </div>
+      </aside>
+      <div class="reveal">
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="field"><label for="name">Tu nombre</label><input id="name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="organization">Empresa o residencia</label><input id="organization" name="organization" autocomplete="organization" /></div>
+            <div class="field"><label for="service">¿Qué servicio te interesa?</label>
+              <select id="service" name="service" required>
+                <option value="">Selecciona una opción</option>
+                <option>Diagnóstico y evaluación</option>
+                <option>Asesoría y plan integral</option>
+                <option>Limpieza correctiva</option>
+                <option>Servicio continuo</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="message">Cuéntanos un poco más</label><textarea id="message" name="message" placeholder="Tipo de espacio, áreas a atender y cualquier detalle que nos ayude a orientarte." required></textarea></div>
+          <label class="consent"><input type="checkbox" name="privacy-consent" required /><span>Leí y acepto el <a href="/aviso-de-privacidad/">Aviso de privacidad</a>. Autorizo que CleanFy use mis datos para responder esta solicitud.</span></label>
+          <button class="button button-dark" type="submit">Preparar mi solicitud <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="pricing-note">Este formulario prepara un correo en tu aplicación predeterminada; no almacena ni transmite tus datos en este sitio.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector("#contact-form");
+    const status = document.querySelector("#form-status");
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+      const data = new FormData(form);
+      const subject = `Solicitud de información CleanFy: ${data.get("service")}`;
+      const body = [
+        `Nombre: ${data.get("name")}`,
+        `Correo: ${data.get("email")}`,
+        `Empresa o residencia: ${data.get("organization") || "No indicado"}`,
+        `Servicio: ${data.get("service")}`,
+        "",
+        "Mensaje:",
+        data.get("message"),
+      ].join("\n");
+      window.location.href = `mailto:ventas@cleanfy.mx?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (status) status.textContent = "Se abrirá tu aplicación de correo para que puedas revisar y enviar tu solicitud.";
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const values = [
+  { title: "Innovación", text: "Integramos tecnología y nuevas prácticas para hacer más eficiente la operación." },
+  { title: "Integridad", text: "Trabajamos con transparencia y ética para construir relaciones de confianza." },
+  { title: "Compromiso", text: "Nos involucramos con cada servicio para entregar resultados consistentes." },
+  { title: "Calidad", text: "Cuidamos los detalles: desde los insumos hasta la supervisión del trabajo." },
+];
+const pillars = [
+  { title: "Personal y supervisión", text: "Capacitación, acompañamiento y atención a las personas que cuidan tus instalaciones." },
+  { title: "Tecnología de gestión", text: "Planificación y registro de tareas para dar seguimiento y mejorar la comunicación." },
+  { title: "Logística y equipamiento", text: "Herramientas y equipos seleccionados según la superficie, el entorno y el alcance." },
+  { title: "Cuidado responsable", text: "Selección consciente de productos y procedimientos adecuados para cada espacio." },
+  { title: "Atención personalizada", text: "Soluciones flexibles que equilibran necesidades, expectativas y posibilidades." },
+  { title: "Plan integral", text: "Un plan de nueve elementos que organiza el cuidado, la operación y la mejora continua." },
+];
+---
+
+<BaseLayout title="Nosotros | CleanFy" description="Conoce al equipo CleanFy, nuestra misión, visión y la metodología con la que cuidamos cada espacio.">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Inicio</a><span>/</span> Nosotros</div>
+      <p class="eyebrow">Personas, método y tecnología</p>
+      <h1>Innovación, confianza y excelencia en cada espacio.</h1>
+      <p class="lead">Somos más que un equipo de limpieza: nos sumamos a tu operación para cuidar tus espacios con atención y propósito.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>Tu socio para espacios impecables, seguros y saludables.</h2>
+        <p class="lead">En CleanFy creamos soluciones de limpieza y sanitización a la medida de hogares, oficinas e instalaciones. Integramos personal capacitado, tecnología de gestión y supervisión constante para que cada servicio responda a las condiciones reales de tu espacio.</p>
+        <p>Antes de proponer una rutina, escuchamos y observamos. Analizamos las áreas, las superficies y la operación para establecer prioridades y un plan de trabajo claro, con acciones preventivas y correctivas.</p>
+      </div>
+      <div class="split-visual reveal">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85" alt="Oficina luminosa con espacios organizados" loading="lazy" />
+        <div class="note-card"><strong>Desde 2021</strong><span>Operamos con la convicción de que cada espacio merece un cuidado bien pensado.</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="background:#f0f1e8">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Lo que nos mueve</p><h2>Una misión clara. Una visión compartida.</h2></div>
+      <div class="cards-grid">
+        <article class="value-card reveal"><div class="card-icon" aria-hidden="true">◎</div><h3>Nuestra misión</h3><p>Proporcionar soluciones integrales de limpieza y sanitización en México, con personal capacitado y tecnología de gestión, para crear espacios limpios, seguros y saludables que favorezcan el bienestar y la productividad.</p></article>
+        <article class="value-card reveal"><div class="card-icon" aria-hidden="true">↗</div><h3>Nuestra visión</h3><p>Para 2030, ser una empresa referente en México por la innovación, la excelencia y la creación de valor sostenible para nuestros clientes y colaboradores.</p></article>
+        <article class="value-card reveal"><div class="card-icon" aria-hidden="true">✳</div><h3>Nuestro compromiso</h3><p>Hacer que las personas, el método y la tecnología trabajen en conjunto para superar las expectativas de quienes confían en nosotros.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="metodo">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Una estrategia que se adapta</p><h2>Seis principios. Un servicio hecho para ti.</h2><p>Cuidamos cada eslabón, desde entender el espacio hasta dar seguimiento a los resultados.</p></div>
+      <div class="cards-grid">
+        {pillars.map((pillar, index) => <article class="service-card reveal"><span class="service-index">{String(index + 1).padStart(2, "0")}</span><h3>{pillar.title}</h3><p>{pillar.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Nuestros valores</p><h2>La manera en que hacemos las cosas importa.</h2></div>
+      <div class="cards-grid">{values.map((value) => <article class="value-card reveal"><h3>{value.title}</h3><p>{value.text}</p></article>)}</div>
+    </div>
+  </section>
+  <section class="section-tight"><div class="container"><div class="cta-panel reveal"><h2>Cuéntanos qué hace especial a tu espacio.</h2><a class="button button-dark" href="/contacto/">Conversemos <span aria-hidden="true">↗</span></a></div></div></section>
+</BaseLayout>

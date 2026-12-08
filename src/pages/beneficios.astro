@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const benefits = [
+  { title: "Más claridad operativa", text: "Planes de trabajo, supervisión y seguimiento que dan visibilidad a lo que se hace y a lo que todavía necesita atención." },
+  { title: "Un servicio personalizado", text: "Frecuencias y rutinas se definen con base en tus áreas, el uso de cada espacio y tus prioridades." },
+  { title: "Un equipo preparado", text: "Personal capacitado y acompañamiento para trabajar con cuidado y consistencia en tus instalaciones." },
+  { title: "Atención preventiva", text: "Observamos el estado de las áreas y podemos ajustar las rutinas antes de que pequeños detalles se conviertan en grandes pendientes." },
+  { title: "Cuidado especializado", text: "Seleccionamos procedimientos, insumos y herramientas adecuados para superficies y áreas con necesidades particulares." },
+  { title: "Tranquilidad para tu operación", text: "Propuestas de servicio transparentes y un canal cercano para comunicar necesidades y resolver incidencias." },
+];
+---
+
+<BaseLayout title="Beneficios de elegir CleanFy" description="Conoce las ventajas de tener a CleanFy como socio de limpieza: personal capacitado, seguimiento, claridad y soluciones a la medida.">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Inicio</a><span>/</span> Beneficios</div>
+      <p class="eyebrow">La diferencia CleanFy</p>
+      <h1>Un espacio cuidado también se siente en tu día.</h1>
+      <p class="lead">Sumamos atención, método y acompañamiento para que la limpieza deje de ser una preocupación más en tu lista.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">¿Por qué elegirnos?</p><h2>Un aliado que entiende todo lo que hay detrás de un espacio limpio.</h2><p>Diseñamos soluciones con atención tanto al resultado como a la operación que lo hace posible.</p></div>
+      <div class="cards-grid">
+        {benefits.map((benefit, index) => <article class="value-card reveal"><div class="card-icon" aria-hidden="true">{["✓", "✳", "◎", "↗", "⌁", "♡"][index]}</div><h3>{benefit.title}</h3><p>{benefit.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="method-band">
+    <div class="container method-layout">
+      <div class="reveal"><p class="eyebrow">Confianza con hechos</p><h2>Cuidar tus instalaciones es cuidar a quienes las usan.</h2><p>Por eso priorizamos una comunicación clara, rutinas definidas y procedimientos apropiados para cada entorno.</p></div>
+      <div class="method-steps">
+        <article class="method-step reveal"><span class="method-number">01</span><div><h3>Formalidad</h3><p>Trabajamos para cumplir las obligaciones que corresponden a la operación del servicio.</p></div></article>
+        <article class="method-step reveal"><span class="method-number">02</span><div><h3>Transparencia</h3><p>El alcance, los recursos y las condiciones se conversan antes de iniciar el servicio.</p></div></article>
+        <article class="method-step reveal"><span class="method-number">03</span><div><h3>Seguimiento</h3><p>La supervisión ayuda a revisar avances, resolver incidencias y sostener la calidad.</p></div></article>
+        <article class="method-step reveal"><span class="method-number">04</span><div><h3>Mejora continua</h3><p>Escuchamos tu retroalimentación y adaptamos el plan cuando cambian tus necesidades.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="reveal"><p class="eyebrow">Cumplimiento y cuidado</p><h2>La tranquilidad también se construye con responsabilidad.</h2><p class="lead">La limpieza profesional implica cuidar procesos, seguridad y personas. Conversamos de manera abierta sobre los requisitos y el alcance para cada servicio.</p><a class="text-link" href="/contacto/">Hablemos de tu espacio <span aria-hidden="true">↗</span></a></div>
+      <div class="split-visual reveal"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80" alt="Espacio de oficina listo para su jornada" loading="lazy" /><div class="note-card"><strong>Hecho para ti.</strong><span>Sin planes genéricos: cada propuesta empieza por entender tu operación.</span></div></div>
+    </div>
+  </section>
+  <section class="section-tight"><div class="container"><div class="cta-panel reveal"><h2>Una limpieza profesional empieza con una buena conversación.</h2><a class="button button-dark" href="/contacto/">Conversemos ↗</a></div></div></section>
+</BaseLayout>
