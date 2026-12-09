@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
-  --paper: #f8f8f2;
-  --paper-deep: #f0f1e8;
+  --paper: #f4fafc;
+  --paper-deep: #eaf4f8;
   --white: #fff;
-  --ink: #172e2a;
-  --ink-soft: #52635b;
-  --green: #587d51;
-  --green-dark: #315440;
-  --lime: #d7e5a5;
-  --line: #dfe4d8;
+  --ink: #16324f;
+  --ink-soft: #526a7f;
+  --green: #007f9e;
+  --green-dark: #0752a0;
+  --lime: #c8eef2;
+  --line: #d5e4eb;
   --blue: #0752a0;
   --radius: 22px;
   --serif: Georgia, "Times New Roman", serif;
